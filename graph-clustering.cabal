@@ -1,0 +1,69 @@
+cabal-version:      3.0
+name:               graph-clustering
+-- Package Versioning Policy (https://pvp.haskell.org): A.B.C.D. A.B changes when the API breaks,
+-- C when something is added, D for a fix. The released version equals the tag without its `v`.
+version:            0.1.0.0
+synopsis:           Modularization quality and clustering of a weighted file graph
+description:
+  A small weighted undirected file graph, partitions with explicit cluster identifiers,
+  modularization quality with incremental maintenance, agglomerative clustering with
+  single, average and complete linkage, and the Bunch hill-climbing and simulated-annealing
+  search.
+  .
+  See the README at <https://github.com/jeremiepas/graph-clustering#readme> for an introduction.
+homepage:           https://github.com/jeremiepas/graph-clustering
+bug-reports:        https://github.com/jeremiepas/graph-clustering/issues
+license:            MIT
+license-file:       LICENSE
+author:             jeremie de pas
+maintainer:         jeremiepas@users.noreply.github.com
+copyright:          2026 jeremie de pas
+category:           Algorithms
+build-type:         Simple
+tested-with:        GHC ==9.8.4 || ==9.10.3 || ==9.12.2
+extra-doc-files:    README.md
+                    CHANGELOG.md
+
+source-repository head
+  type:     git
+  location: https://github.com/jeremiepas/graph-clustering.git
+
+common shared
+  default-language:   GHC2021
+  default-extensions: DerivingStrategies
+                      LambdaCase
+                      OverloadedStrings
+  ghc-options:        -Wall -Wcompat -Wincomplete-uni-patterns -Wincomplete-record-updates
+                      -Wredundant-constraints -Wmissing-export-lists
+
+library
+  import:           shared
+  hs-source-dirs:   src
+  exposed-modules:  Graph.Clustering
+                    Graph.Clustering.Graph
+                    Graph.Clustering.Partition
+                    Graph.Clustering.MQ
+                    Graph.Clustering.Agglomerative
+                    Graph.Clustering.Bunch
+  other-modules:    Graph.Clustering.Internal
+  build-depends:    base >=4.19 && <5
+                  , containers >=0.6 && <0.8
+                  , vector >=0.13 && <0.14
+
+test-suite spec
+  import:           shared
+  type:             exitcode-stdio-1.0
+  hs-source-dirs:   test
+  main-is:          Spec.hs
+  other-modules:    Graph.Clustering.PartitionSpec
+                    Graph.Clustering.GraphSpec
+                    Graph.Clustering.MQSpec
+                    Graph.Clustering.AgglomerativeSpec
+                    Graph.Clustering.BunchSpec
+  ghc-options:      -threaded
+  build-depends:    base >=4.19 && <5
+                  , graph-clustering >=0.1 && <0.2
+                  , hspec >=2.10 && <3
+                  , QuickCheck >=2.14 && <3
+                  , containers >=0.6 && <0.8
+                  , vector >=0.13 && <0.14
