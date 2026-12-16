@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/jeremiepas/graph-clustering/actions/workflows/ci.yml/badge.svg)](https://github.com/jeremiepas/graph-clustering/actions/workflows/ci.yml)
 [![Hackage](https://img.shields.io/hackage/v/graph-clustering.svg)](https://hackage.haskell.org/package/graph-clustering)
+[![hackage.avionix](https://img.shields.io/endpoint?url=https%3A%2F%2Fgithub.com%2Fjeremiepas%2Fgraph-clustering%2Freleases%2Flatest%2Fdownload%2Fhackage-avionix.json)](https://hackage.avionix.space/package/graph-clustering)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Modularization quality and clustering of a weighted file graph: agglomerative and Bunch search.
