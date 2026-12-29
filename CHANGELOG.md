@@ -6,6 +6,8 @@ breaks, `C` when something is added and `D` for a fix.
 
 ## Unreleased
 
+## 0.1.0.0 — 2026-12-29
+
 - First version: weighted file graphs, partitions with explicit cluster identifiers,
   modularization quality with incremental maintenance, agglomerative clustering with
   single, average and complete linkage, and the Bunch hill-climbing and simulated-annealing
